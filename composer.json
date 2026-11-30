@@ -15,7 +15,7 @@
     "open-telemetry/api": "^1.12",
     "open-telemetry/exporter-otlp": "^1.6",
     "open-telemetry/sdk": "^1.17",
-    "open-telemetry/sdk-configuration": "^0.10",
+    "open-telemetry/sdk-configuration": "^0.10 || ^0.11",
     "open-telemetry/sem-conv": "^1.45",
     "php-http/discovery": "^1.14",
     "psr/http-client": "^1.0",
