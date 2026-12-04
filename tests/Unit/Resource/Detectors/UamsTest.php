@@ -76,7 +76,7 @@ class UamsTest extends TestCase
         $this->assertEquals(ResourceInfo::create(Attributes::create([
             'sw.uams.client.id' => $this->fileId,
              ResourceAttributes::HOST_ID => $this->fileId,
-        ]), ResourceAttributes::SCHEMA_URL)->getAttributes(), $resource->getAttributes());
+        ]))->getAttributes(), $resource->getAttributes());
 
         @unlink($uamsClientIdFile);
     }
@@ -91,7 +91,7 @@ class UamsTest extends TestCase
         $this->assertEquals(ResourceInfo::create(Attributes::create([
             'sw.uams.client.id' => $this->fileId,
             ResourceAttributes::HOST_ID => $this->fileId,
-        ]), ResourceAttributes::SCHEMA_URL)->getAttributes(), $resource->getAttributes());
+        ]))->getAttributes(), $resource->getAttributes());
 
         @unlink($uamsClientIdFile);
     }
@@ -120,7 +120,7 @@ class UamsTest extends TestCase
         $this->assertEquals(ResourceInfo::create(Attributes::create([
             'sw.uams.client.id' => $this->fileId,
             ResourceAttributes::HOST_ID => $this->fileId,
-        ]), ResourceAttributes::SCHEMA_URL)->getAttributes(), $resource->getAttributes());
+        ]))->getAttributes(), $resource->getAttributes());
 
         @unlink($uamsClientIdFile);
     }
@@ -156,7 +156,7 @@ class UamsTest extends TestCase
         $this->assertEquals(ResourceInfo::create(Attributes::create([
             'sw.uams.client.id' => $this->apiId,
             ResourceAttributes::HOST_ID => $this->apiId,
-        ]), ResourceAttributes::SCHEMA_URL)->getAttributes(), $resource->getAttributes());
+        ]))->getAttributes(), $resource->getAttributes());
     }
 
     public function test_detects_nothing_when_file_not_present_and_api_not_running(): void

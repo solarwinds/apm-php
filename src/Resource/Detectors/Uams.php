@@ -95,7 +95,7 @@ final class Uams implements ResourceDetectorInterface
             ResourceAttributes::HOST_ID => $id,
         ];
 
-        return ResourceInfo::create(Attributes::create($attributes), ResourceAttributes::SCHEMA_URL);
+        return ResourceInfo::create(Attributes::create($attributes));
     }
 
 }

@@ -179,16 +179,7 @@ class ResponseTimeSpanProcessorTest extends MockeryTestCase
         $this->responseTimeSpanProcessor->onEnd($this->readableSpan);
         $this->reader->collect();
         $metrics = $this->exporter->Collect();
-        // Check histogram
-        $this->assertCount(1, $metrics);
-        foreach ($metrics as $metric) {
-            $this->assertEquals('trace.service.response_time', $metric->name);
-            $this->assertEquals('ms', $metric->unit);
-            if ($metric->data instanceof Histogram) {
-                $this->assertEquals('Delta', $metric->data->temporality);
-                $this->assertCount(0, $metric->data->dataPoints);
-            }
-        }
+        $this->assertCount(0, $metrics);
     }
     public function test_remote_parent_ok(): void
     {

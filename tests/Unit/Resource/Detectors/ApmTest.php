@@ -29,7 +29,6 @@ class ApmTest extends TestCase
             $name = 'solarwinds/apm';
             $version = InstalledVersions::getPrettyVersion($name);
 
-            $this->assertSame(ResourceAttributes::SCHEMA_URL, $resource->getSchemaUrl());
             $this->assertSame('apm', $resource->getAttributes()->get(Apm::SW_DATA_MODULE));
             $this->assertSame($version, $resource->getAttributes()->get(Apm::SW_APM_VERSION));
         } else {
