@@ -7,7 +7,6 @@ namespace Solarwinds\ApmPhp\Tests\Unit\Resource\Detectors;
 use OpenTelemetry\SDK\Common\Attribute\Attributes;
 use OpenTelemetry\SDK\Resource\ResourceInfo;
 use OpenTelemetry\SDK\Resource\ResourceInfoFactory;
-use OpenTelemetry\SemConv\ResourceAttributes;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Ramsey\Uuid\Uuid;
@@ -38,7 +37,7 @@ class K8sTest extends TestCase
             'k8s.namespace.name' => $envNamespace,
             'k8s.pod.uid' => $envUid,
             'k8s.pod.name' => $envName,
-        ]), ResourceAttributes::SCHEMA_URL)->getAttributes(), $resource->getAttributes());
+        ]))->getAttributes(), $resource->getAttributes());
     }
 
     public function test_detects_attributes_from_files(): void
@@ -87,7 +86,7 @@ EOT);
             $expectedAttributes['k8s.pod.uid'] = $fileUid;
         }
 
-        $this->assertEquals(ResourceInfo::create(Attributes::create($expectedAttributes), ResourceAttributes::SCHEMA_URL)->getAttributes(), $resource->getAttributes());
+        $this->assertEquals(ResourceInfo::create(Attributes::create($expectedAttributes))->getAttributes(), $resource->getAttributes());
 
         @unlink($mountFile);
         @unlink($namespaceFile);
@@ -141,7 +140,7 @@ EOT);
             'k8s.namespace.name' => $envNamespace,
             'k8s.pod.uid' => $envUid,
             'k8s.pod.name' => $envName,
-        ]), ResourceAttributes::SCHEMA_URL)->getAttributes(), $resource->getAttributes());
+        ]))->getAttributes(), $resource->getAttributes());
 
         @unlink($mountFile);
         @unlink($namespaceFile);

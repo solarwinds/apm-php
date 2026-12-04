@@ -69,7 +69,7 @@ final class K8s implements ResourceDetectorInterface
             $attributes[ResourceAttributes::K8S_POD_NAME] = $name;
         }
 
-        return ResourceInfo::create(Attributes::create($attributes), ResourceAttributes::SCHEMA_URL);
+        return ResourceInfo::create(Attributes::create($attributes));
     }
 
     private function getPodName(): string
