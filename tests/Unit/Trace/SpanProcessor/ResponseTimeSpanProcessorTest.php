@@ -23,7 +23,6 @@ use OpenTelemetry\SDK\Trace\ReadWriteSpanInterface;
 use OpenTelemetry\SDK\Trace\SpanDataInterface;
 use OpenTelemetry\SDK\Trace\StatusData;
 use OpenTelemetry\SemConv\TraceAttributes;
-use PhpBench\Attributes\Sleep;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Solarwinds\ApmPhp\Trace\SpanProcessor\ResponseTimeSpanProcessor;
 
@@ -181,10 +180,8 @@ class ResponseTimeSpanProcessorTest extends MockeryTestCase
         $this->reader->collect();
         $metrics = $this->exporter->Collect();
         // Either no metrics are recorded or the histogram has no data points, depending on the implementation
-        $this->assertLessThan(1, count($metrics));
-        if (count($metrics) === 0) {
-            $this->assertEmpty($metrics);
-        } else {        // Check histogram
+        $this->assertLessThan(2, count($metrics));
+        if (count($metrics) > 0) {
             $this->assertCount(1, $metrics);
             foreach ($metrics as $metric) {
                 $this->assertEquals('trace.service.response_time', $metric->name);
