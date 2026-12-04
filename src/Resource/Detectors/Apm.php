@@ -56,6 +56,6 @@ final class Apm implements ResourceDetectorInterface
             );
         }
 
-        return ResourceInfo::create(Attributes::create($attributes), ResourceAttributes::SCHEMA_URL);
+        return ResourceInfo::create(Attributes::create($attributes));
     }
 }
