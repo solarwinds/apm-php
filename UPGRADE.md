@@ -30,6 +30,7 @@ Starting with version 9, proprietary `solarwinds_apm_*` tracing API is no longer
 | solarwinds_apm_metric_increment     | Use [Opentelemetry Metrics API](https://open-telemetry.github.io/opentelemetry-php/namespaces/opentelemetry-api-metrics.html)                                                                                                                                                                                                               |
 | solarwinds_apm_get_log_trace_id     | Use [Context::getCurrent()](https://open-telemetry.github.io/opentelemetry-php/classes/OpenTelemetry-Context-Context.html#method_getCurrent)                                                                                                                                                                                                |
 
+> [!WARNING]
 > Calling `die()` or `exit()` in a PHP script can cause the trace to be incomplete and prevent telemetry from being sent to SolarWinds Observability. Throw exceptions instead of using `die()` or `exit()` to ensure proper trace completion.
 
 ## Transaction Settings changes from 8.x to 9.x
